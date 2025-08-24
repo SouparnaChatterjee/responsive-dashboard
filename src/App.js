@@ -1,24 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+﻿import React from "react";
+import { ChakraProvider, Flex } from "@chakra-ui/react";
+import { AuthProvider } from "./AuthContext";
+import { ThemeProvider } from "./ThemeContext";
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import MainContent from "./components/MainContent";
+import Footer from "./components/Footer";
+
+function AppContent() {
+  return (
+    <>
+      <Navbar />
+      <Flex>
+        <Sidebar />
+        <MainContent />
+      </Flex>
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ChakraProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <AppContent />
+        </ThemeProvider>
+      </AuthProvider>
+    </ChakraProvider>
   );
 }
 
